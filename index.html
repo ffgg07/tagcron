@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TagCron – Free UTM Builder, Cron Translator &amp; Regex Tester</title>
+  <meta name="description" content="TagCron: build clean UTM campaign links, translate cron schedules into plain English, and test regex patterns instantly in your browser. 100% private.">
+  <style>
+    /* ========== RESET & BAZĂ ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ========== HEADER & NAV ========== */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: inline-block;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .brand span {
+      color: #2563eb;
+    }
+
+    .subtitle {
+      color: #64748b;
+      font-size: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .tab-link {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .tab-link:hover {
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    /* ========== CARDURI ========== */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgb(15 23 42 / 0.05);
+      margin-bottom: 22px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      color: #64748b;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #0f172a;
+      transition: border-color 0.15s;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    }
+
+    /* ========== PRESETURI ========== */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    /* ========== REZULTATE ========== */
+    .output-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 8px;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .info-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .info-banner.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .matches-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .match-badge {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+
+    /* ========== BUTOANE ========== */
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button.action-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .brand {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Tag<span>Cron</span></div>
+      <p class="subtitle">Fast UTM campaign builder, cron schedule translator &amp; regex tester</p>
+      <nav class="tabs">
+        <a class="tab-link" href="#utm">1. UTM Builder</a>
+        <a class="tab-link" href="#cron">2. Cron Helper</a>
+        <a class="tab-link" href="#regex">3. Regex Tester</a>
+      </nav>
+    </header>
+
+    <!-- 1. UTM BUILDER -->
+    <section class="card" id="utm">
+      <h2>1. UTM Campaign Link Builder</h2>
+      <p class="card-desc">Build clean tracking URLs for ads, newsletters, and social posts. Spaces are converted automatically.</p>
+
+      <div class="presets">
+        <button type="button" class="chip" onclick="applyUtmPreset('newsletter', 'email', 'weekly_digest')">Newsletter</button>
+        <button type="button" class="chip" onclick="applyUtmPreset('linkedin', 'social', 'organic_post')">LinkedIn</button>
+        <button type="button" class="chip" onclick="applyUtmPreset('google', 'cpc', 'search_brand')">Google Ads</button>
+        <button type="button" class="chip" onclick="applyUtmPreset('youtube', 'video', 'video_desc')">YouTube</button>
+      </div>
+
+      <div class="field">
+        <label for="baseUrl">Website URL *</label>
+        <input type="url" id="baseUrl" value="https://example.com" placeholder="https://example.com/landing">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="utmSource">utm_source (traffic source)</label>
+          <input type="text" id="utmSource" value="newsletter" placeholder="e.g. newsletter, google, x">
+        </div>
+        <div class="field">
+          <label for="utmMedium">utm_medium (channel)</label>
+          <input type="text" id="utmMedium" value="email" placeholder="e.g. email, cpc, social">
+        </div>
+        <div class="field">
+          <label for="utmCampaign">utm_campaign (campaign name)</label>
+          <input type="text" id="utmCampaign" value="spring_launch" placeholder="e.g. spring_launch">
+        </div>
+        <div class="field">
+          <label for="utmTerm">utm_term (optional keyword)</label>
+          <input type="text" id="utmTerm" placeholder="e.g. dev_tools">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="utmContent">utm_content (optional link variant)</label>
+        <input type="text" id="utmContent" placeholder="e.g. hero_button">
+      </div>
+
+      <label>Generated UTM URL</label>
+      <div class="output-box" id="utmOutput">https://example.com</div>
+
+      <div class="buttons">
+        <button type="button" class="action-btn btn-primary" onclick="copyFromElement('utmOutput', this)">Copy UTM Link</button>
+        <button type="button" class="action-btn btn-secondary" onclick="clearUtm()">Clear</button>
+      </div>
+    </section>
+
+    <!-- 2. CRON HELPER -->
+    <section class="card" id="cron">
+      <h2>2. Cron Schedule Translator</h2>
+      <p class="card-desc">Translate any 5-field cron schedule (minute hour day-of-month month day-of-week) into plain English.</p>
+
+      <div class="presets">
+        <button type="button" class="chip" onclick="setCron('*/5 * * * *')">Every 5 mins</button>
+        <button type="button" class="chip" onclick="setCron('0 * * * *')">Every hour</button>
+        <button type="button" class="chip" onclick="setCron('0 9 * * 1-5')">Weekdays 09:00</button>
+        <button type="button" class="chip" onclick="setCron('0 0 * * *')">Daily midnight</button>
+        <button type="button" class="chip" onclick="setCron('0 8 * * 1')">Mondays 08:00</button>
+      </div>
+
+      <div class="field">
+        <label for="cronInput">Cron Expression</label>
+        <input type="text" id="cronInput" class="mono" value="0 9 * * 1-5" placeholder="0 9 * * 1-5">
+      </div>
+
+      <div class="info-banner" id="cronMeaning">Runs at 09:00 on Monday through Friday.</div>
+
+      <div class="buttons">
+        <button type="button" class="action-btn btn-primary" onclick="copyFromInput('cronInput', this)">Copy Cron</button>
+      </div>
+    </section>
+
+    <!-- 3. REGEX TESTER -->
+    <section class="card" id="regex">
+      <h2>3. Quick Regex Tester</h2>
+      <p class="card-desc">Test regular expressions live against sample text.</p>
+
+      <div class="presets">
+        <button type="button" class="chip" onclick="setRegex('[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}', 'g')">Emails</button>
+        <button type="button" class="chip" onclick="setRegex('https?:\\/\\/[^\\s]+', 'g')">URLs</button>
+        <button type="button" class="chip" onclick="setRegex('\\d{4}-\\d{2}-\\d{2}', 'g')">Dates (YYYY-MM-DD)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="regexPattern">Pattern (without slashes)</label>
+          <input type="text" id="regexPattern" class="mono" value="[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}" placeholder="e.g. \d+">
+        </div>
+        <div class="field">
+          <label for="regexFlags">Flags (g, i, m)</label>
+          <input type="text" id="regexFlags" class="mono" value="g" placeholder="g">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="regexSample">Test Text</label>
+        <textarea id="regexSample">Contact hello@tagcron.com or support@example.org before 2026-12-31.</textarea>
+      </div>
+
+      <div class="info-banner" id="regexStatus">2 matches found.</div>
+      <div class="matches-list" id="regexMatches"></div>
+    </section>
+
+    <footer>
+      TagCron • 100% private • Everything runs in your browser • No data is sent anywhere
+    </footer>
+  </div>
+
+  <script>
+    // ============================================
+    // 1. UTM BUILDER
+    // ============================================
+    const utmIds = ["baseUrl", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent"];
+
+    function cleanParam(val) {
+      return val.trim().toLowerCase().replace(/\s+/g, "_");
+    }
+
+    function buildUtmUrl() {
+      const rawUrl = document.getElementById("baseUrl").value.trim();
+      const outputEl = document.getElementById("utmOutput");
+
+      if (!rawUrl) {
+        outputEl.textContent = "Enter a website URL above.";
+        return;
+      }
+
+      try {
+        const normalized = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl;
+        const url = new URL(normalized);
+
+        const params = [
+          ["utm_source", document.getElementById("utmSource").value],
+          ["utm_medium", document.getElementById("utmMedium").value],
+          ["utm_campaign", document.getElementById("utmCampaign").value],
+          ["utm_term", document.getElementById("utmTerm").value],
+          ["utm_content", document.getElementById("utmContent").value]
+        ];
+
+        params.forEach(([key, val]) => {
+          const cleaned = cleanParam(val);
+          if (cleaned) {
+            url.searchParams.set(key, cleaned);
+          } else {
+            url.searchParams.delete(key);
+          }
+        });
+
+        outputEl.textContent = url.toString();
+      } catch {
+        outputEl.textContent = "Please enter a valid URL (e.g. https://example.com).";
+      }
+    }
+
+    function applyUtmPreset(source, medium, campaign) {
+      document.getElementById("utmSource").value = source;
+      document.getElementById("utmMedium").value = medium;
+      document.getElementById("utmCampaign").value = campaign;
+      buildUtmUrl();
+    }
+
+    function clearUtm() {
+      utmIds.forEach(id => { document.getElementById(id).value = ""; });
+      buildUtmUrl();
+    }
+
+    // ============================================
+    // 2. CRON TRANSLATOR
+    // ============================================
+    const daysOfWeek = {
+      "0": "Sunday", "7": "Sunday", "1": "Monday", "2": "Tuesday",
+      "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday"
+    };
+
+    function explainCron(expr) {
+      const parts = expr.trim().split(/\s+/);
+      if (parts.length !== 5) {
+        return "Cron requires 5 fields: minute hour day-of-month month day-of-week (e.g. 0 9 * * 1-5).";
+      }
+
+      const [min, hour, dom, month, dow] = parts;
+
+      if (min.startsWith("*/") && hour === "*" && dom === "*" && month === "*" && dow === "*") {
+        const step = min.slice(2);
+        return /^\d+$/.test(step) && Number(step) > 0
+          ? `Runs every ${step} minutes.`
+          : "Check the minute interval after */.";
+      }
+
+      if (/^\d+$/.test(min) && hour === "*" && dom === "*" && month === "*" && dow === "*") {
+        return `Runs every hour at minute ${min.padStart(2, "0")}.`;
+      }
+
+      if (/^\d+$/.test(min) && /^\d+$/.test(hour) && dom === "*" && month === "*") {
+        const timeStr = `${hour.padStart(2, "0")}:${min.padStart(2, "0")}`;
+        if (dow === "*") return `Runs daily at ${timeStr}.`;
+        if (dow === "1-5") return `Runs at ${timeStr} on Monday through Friday.`;
+        if (daysOfWeek[dow]) return `Runs every ${daysOfWeek[dow]} at ${timeStr}.`;
+      }
+
+      return `Fields → Minute: ${min} | Hour: ${hour} | Day of month: ${dom} | Month: ${month} | Day of week: ${dow}.`;
+    }
+
+    function setCron(expr) {
+      document.getElementById("cronInput").value = expr;
+      document.getElementById("cronMeaning").textContent = explainCron(expr);
+    }
+
+    // ============================================
+    // 3. REGEX TESTER
+    // ============================================
+    function runRegex() {
+      const pattern = document.getElementById("regexPattern").value;
+      const flags = document.getElementById("regexFlags").value.trim();
+      const text = document.getElementById("regexSample").value;
+      const statusEl = document.getElementById("regexStatus");
+      const matchesEl = document.getElementById("regexMatches");
+
+      matchesEl.innerHTML = "";
+      statusEl.classList.remove("error");
+
+      if (!pattern) {
+        statusEl.textContent = "Enter a regex pattern above.";
+        return;
+      }
+
+      try {
+        const safeFlags = flags.includes("g") ? flags : flags + "g";
+        const regex = new RegExp(pattern, safeFlags);
+        const matches = [...text.matchAll(regex)].map(m => m[0]).filter(m => m !== "");
+
+        statusEl.textContent = matches.length === 1
+          ? "1 match found."
+          : `${matches.length} matches found.`;
+
+        matches.slice(0, 50).forEach(item => {
+          const badge = document.createElement("span");
+          badge.className = "match-badge";
+          badge.textContent = item;
+          matchesEl.appendChild(badge);
+        });
+      } catch (err) {
+        statusEl.classList.add("error");
+        statusEl.textContent = `Invalid regex: ${err.message}`;
+      }
+    }
+
+    function setRegex(pattern, flags) {
+      document.getElementById("regexPattern").value = pattern;
+      document.getElementById("regexFlags").value = flags;
+      runRegex();
+    }
+
+    // ============================================
+    // 4. COPY HELPERS & EVENTS
+    // ============================================
+    function flashCopied(btn) {
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    function copyFromElement(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => flashCopied(btn));
+    }
+
+    function copyFromInput(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).value).then(() => flashCopied(btn));
+    }
+
+    utmIds.forEach(id => document.getElementById(id).addEventListener("input", buildUtmUrl));
+    document.getElementById("cronInput").addEventListener("input", e => {
+      document.getElementById("cronMeaning").textContent = explainCron(e.target.value);
+    });
+    ["regexPattern", "regexFlags", "regexSample"].forEach(id => {
+      document.getElementById(id).addEventListener("input", runRegex);
+    });
+
+    buildUtmUrl();
+    runRegex();
+  </script>
+</body>
+</html>
